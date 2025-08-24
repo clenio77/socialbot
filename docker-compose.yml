@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  socialbot:
+    build: .
+    container_name: socialbot
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - socialbot-network
+
+networks:
+  socialbot-network:
+    driver: bridge
+
+volumes:
+  logs:
